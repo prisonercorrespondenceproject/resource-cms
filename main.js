@@ -115,8 +115,9 @@ CMS.init({
                 label: 'File',
                 widget: 'file',
                 accept: '.pdf',
-                // only this document's own folder
-                media_libraries: { default: { config: { folders: ['entry'] } } },
+                media_libraries: {
+                  default: { config: { filename_template: '{{category}}-{{filename}}' } }
+                },
               },
             ],
           },
