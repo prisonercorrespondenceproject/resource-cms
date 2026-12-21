@@ -2,26 +2,31 @@
 
 import CMS from '@sveltia/cms';
 
-const categories = [
-  "Coming Out / Identity",
-  "Drug Use",
-  "Emotional Self-Care",
-  "History",
-  "Legal",
-  "LGBTQ Prisoner Writing",
-  "Living with HIV/Hep C",
-  "Physical Wellbeing",
-  "Prison Abolition",
-  "Resource Lists",
-  "Safer Sex",
-  "Sex Work",
-  "Smut",
-  "Spirituality",
-  "Tattooing",
-  "Trans Health",
-  "Women / Feminism",
-  "Writing on HIV/AIDS",
-];
+// sveltia variable type names can't contain spaces, so we need to do a little
+// dance to show the labels we want.
+/** @type {Record<string, string>} */
+const categories = {
+  'coming-out-identity': 'Coming Out / Identity',
+  'drug-use': 'Drug Use',
+  'emotional-self-care': 'Emotional Self-Care',
+  'history': 'History',
+  'legal': 'Legal',
+  'lgbtq-prisoner-writing': 'LGBTQ Prisoner Writing',
+  'living-with-hiv-hep-c': 'Living with HIV/Hep C',
+  'physical-wellbeing': 'Physical Wellbeing',
+  'prison-abolition': 'Prison Abolition',
+  'resource-lists': 'Resource Lists',
+  'safer-sex': 'Safer Sex',
+  'sex-work': 'Sex Work',
+  'smut': 'Smut',
+  'spirituality': 'Spirituality',
+  'tattooing': 'Tattooing',
+  'trans-health': 'Trans Health',
+  'women-feminism': 'Women / Feminism',
+  'writing-on-hiv-aids': 'Writing on HIV/AIDS',
+};
+
+CMS.registerStringTransformation('categoryLabel', (key) => categories[key] ?? key);
 
 CMS.init({
   config: {
@@ -58,12 +63,20 @@ CMS.init({
           'authors',
           'language',
           'year',
-          { field: '{{category.name}}', label: 'Category' },
+          { field: '{{category.name | categoryLabel}}', label: 'Category' },
           'tags',
         ],
         view_groups: {
           groups: [
-            { name: 'category', label: 'Category', field: 'category.name' },
+            // group headers use values instead of labels... as a workaround we
+            // group by the category folder in the first pdf's path instead of
+            // by the category key.
+            {
+              name: 'category',
+              label: 'Category',
+              field: 'category.pdfs.0.file',
+              pattern: '(?<=^/pdfs/)[^/]+',
+            },
             { name: 'language', label: 'Language', field: 'language' },
             { name: 'year', label: 'Year', field: 'year' },
           ],
@@ -105,9 +118,9 @@ CMS.init({
             typeKey: 'name',
             // media_folder can't use a field value like {{category}}, so we need this dance to put
             // pdfs in category folders. can be simplified later if we arrange pdfs differently
-            types: categories.map((category) => ({
-              name: category,
-              label: category,
+            types: Object.entries(categories).map(([key, label]) => ({
+              name: key,
+              label,
               fields: [
                 {
                   name: 'pdfs',
@@ -134,7 +147,7 @@ CMS.init({
                       widget: 'file',
                       accept: '.pdf',
                       choose_url: false,
-                      media_folder: `/pdfs/${category.replaceAll('/', '-')}`,
+                      media_folder: `/pdfs/${label.replaceAll('/', '-')}`,
                       // only this category's folder
                       media_libraries: { default: { config: { folders: ['field'] } } },
                     },
