@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'none';
+    script-src 'self';
+    style-src 'unsafe-inline';
+    font-src 'self';
+    img-src blob: data: https://*.githubusercontent.com;
+    connect-src 'self' blob: data: https://api.github.com https://www.githubstatus.com;
+    worker-src 'self';
+    manifest-src blob:;
+    base-uri 'none';
+    form-action 'none'
+  ">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catalogue CMS</title>
+  <style>[aria-controls="page-container"] [aria-label="Assets"] { display: none !important; }</style>
+</head>
+<body>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
