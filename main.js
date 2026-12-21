@@ -27,6 +27,9 @@ const categories = {
 };
 
 CMS.registerStringTransformation('categoryLabel', (key) => categories[key] ?? key);
+CMS.registerStringTransformation('pdfThumbnail', (file) =>
+  typeof file === 'string' ? file.replace(/^\/pdfs\//, '').replace(/\.pdf$/i, '.320.webp') : '',
+);
 
 CMS.init({
   config: {
@@ -56,6 +59,7 @@ CMS.init({
         icon: 'description',
         file: 'resources.json',
         identifier_field: 'title',
+        media_folder: '.thumbnails',
         summary: '{{title}} ({{language}}, {{year}})',
         sortable_fields: ['title', 'authors', 'language', 'year'],
         table_columns: [
@@ -82,8 +86,10 @@ CMS.init({
           ],
           default: 'category',
         },
-        // use first page of first pdf in the list as thumb
-        thumbnail: 'category.pdfs.*.file',
+        thumbnail: [
+          '/.thumbnails/{{fields.category.pdfs.0.file | pdfThumbnail}}',
+          'category.pdfs.*.file',
+        ],
         fields: [
           // stable id for translation_of
           { name: 'id', label: 'ID', widget: 'uuid' },
