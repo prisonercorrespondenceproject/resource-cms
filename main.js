@@ -97,6 +97,7 @@ CMS.init({
             min: 1900,
             max: 2100,
           },
+          { name: 'longResource', label: 'Over 15 pages?', widget: 'boolean' },
           {
             name: 'category',
             label: 'Category',
