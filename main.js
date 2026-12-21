@@ -91,6 +91,7 @@ CMS.init({
             name: 'year',
             label: 'Year',
             widget: 'number',
+            required: false,
             // store as a string bc sveltia forces ints to display with a comma, eg. "2,027"
             value_type: 'int/string',
             min: 1900,
@@ -157,6 +158,16 @@ CMS.init({
             ],
           },
           {
+            name: 'series',
+            label: 'Series',
+            widget: 'relation',
+            collection: 'series',
+            required: false,
+            value_field: 'id',
+            search_fields: ['title'],
+            display_fields: ['title'],
+          },
+          {
             name: 'tags',
             label: 'Tags',
             widget: 'relation',
@@ -167,6 +178,21 @@ CMS.init({
             search_fields: ['name'],
             display_fields: ['name'],
           },
+        ],
+      },
+      {
+        name: 'series',
+        label: 'Series',
+        label_singular: 'Series',
+        icon: 'library_books',
+        file: 'series.json',
+        identifier_field: 'title',
+        fields: [
+          // stable id for relations
+          { name: 'id', label: 'ID', widget: 'uuid' },
+          { name: 'title', label: 'Title', widget: 'string' },
+          // the print catalogue lists a series as one entry with this description
+          { name: 'description', label: 'Description', widget: 'text' },
         ],
       },
       {
