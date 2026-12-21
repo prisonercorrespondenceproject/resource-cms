@@ -2,7 +2,26 @@
 
 import CMS from '@sveltia/cms';
 
-const categories = ['Essay', 'Handbook', 'Interview', 'Pamphlet', 'Report'];
+const categories = [
+  "Coming Out / Identity",
+  "Drug Use",
+  "Emotional Self-Care",
+  "History",
+  "Legal",
+  "LGBTQ Prisoner Writing",
+  "Living with HIV/Hep C",
+  "Physical Wellbeing",
+  "Prison Abolition",
+  "Resource Lists",
+  "Safer Sex",
+  "Sex Work",
+  "Smut",
+  "Spirituality",
+  "Tattooing",
+  "Trans Health",
+  "Women / Feminism",
+  "Writing on HIV/AIDS",
+];
 
 CMS.init({
   config: {
@@ -10,18 +29,18 @@ CMS.init({
 
     backend: {
       name: 'github',
-      repo: 'OWNER/REPO', // TODO
+      repo: 'prisonercorrespondenceproject/resource-library',
       branch: 'main',
       auth_methods: ['token'],
     },
 
-    app_title: 'Catalogue CMS',
+    app_title: 'PCP Resource List',
 
     media_folder: 'pdfs',
 
-    editor: { preview: false, second_pane: false },
+    editor: { preview: false, second_pane: false, assistant: false },
     output: { omit_empty_optional_fields: true },
-    slug: { encoding: 'ascii', clean_accents: true },
+    media_libraries: { stock_assets: false, image_creation: false },
 
     collections: [
       {
