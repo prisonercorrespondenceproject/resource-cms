@@ -17,9 +17,7 @@ CMS.init({
 
     app_title: 'Catalogue CMS',
 
-    // required globally; documents keep their pdfs in their own folder instead (see below)
-    media_folder: 'static/uploads',
-    public_folder: '/uploads',
+    media_folder: 'pdfs',
 
     editor: { preview: false, second_pane: false },
     output: { omit_empty_optional_fields: true },
@@ -31,12 +29,7 @@ CMS.init({
         label: 'Resources',
         label_singular: 'Resource',
         icon: 'description',
-        folder: 'content/resources',
-        path: '{{slug}}/index',
-        extension: 'json',
-        // make each document's pdfs live next to its index.yml
-        media_folder: '',
-        public_folder: '',
+        file: 'resources.json',
         identifier_field: 'title',
         summary: '{{title}} ({{language}}, {{year}})',
         sortable_fields: ['title', 'authors', 'language', 'year', 'category'],
@@ -78,6 +71,7 @@ CMS.init({
             widget: 'relation',
             collection: 'resources',
             required: false,
+            value_field: 'title',
             search_fields: ['title'],
             display_fields: ['{{title}} ({{language}}, {{year}})'],
             // translations link to english version so they're always in the same direction
