@@ -36,7 +36,8 @@ CMS.init({
 
     app_title: 'PCP Resource List',
 
-    media_folder: 'pdfs',
+    // required by sveltia but unused, individual collections set it
+    media_folder: 'other',
 
     editor: { preview: false, second_pane: false, assistant: false },
     output: { omit_empty_optional_fields: true },
@@ -51,16 +52,28 @@ CMS.init({
         file: 'resources.json',
         identifier_field: 'title',
         summary: '{{title}} ({{language}}, {{year}})',
-        sortable_fields: ['title', 'authors', 'language', 'year', 'category'],
-        table_columns: ['title', 'authors', 'language', 'year', 'category', 'tags'],
-        view_groups: [
-          { label: 'Category', field: 'category' },
-          { label: 'Language', field: 'language' },
-          { label: 'Year', field: 'year' },
+        sortable_fields: ['title', 'authors', 'language', 'year'],
+        table_columns: [
+          'title',
+          'authors',
+          'language',
+          'year',
+          { field: '{{category.name}}', label: 'Category' },
+          'tags',
         ],
+        view_groups: {
+          groups: [
+            { name: 'category', label: 'Category', field: 'category.name' },
+            { name: 'language', label: 'Language', field: 'language' },
+            { name: 'year', label: 'Year', field: 'year' },
+          ],
+          default: 'category',
+        },
         // use first page of first pdf in the list as thumb
-        thumbnail: 'pdfs.*.file',
+        thumbnail: 'category.pdfs.*.file',
         fields: [
+          // stable id for translation_of
+          { name: 'id', label: 'ID', widget: 'uuid' },
           { name: 'title', label: 'Title', widget: 'string' },
           { name: 'description', label: 'Description', widget: 'text' },
           {
@@ -83,14 +96,58 @@ CMS.init({
             min: 1900,
             max: 2100,
           },
-          { name: 'category', label: 'Category', widget: 'select', options: categories },
+          {
+            name: 'category',
+            label: 'Category',
+            widget: 'object',
+            typeKey: 'name',
+            // media_folder can't use a field value like {{category}}, so we need this dance to put
+            // pdfs in category folders. can be simplified later if we arrange pdfs differently
+            types: categories.map((category) => ({
+              name: category,
+              label: category,
+              fields: [
+                {
+                  name: 'pdfs',
+                  label: 'PDF files',
+                  label_singular: 'PDF file',
+                  widget: 'list',
+                  min: 1,
+                  summary: '{{variant}}: {{file}}',
+                  fields: [
+                    {
+                      name: 'variant',
+                      label: 'Variant',
+                      widget: 'select',
+                      default: 'screen',
+                      options: [
+                        { label: 'Screen reading', value: 'screen' },
+                        { label: 'Booklet (print)', value: 'booklet' },
+                        { label: 'Other', value: 'other' },
+                      ],
+                    },
+                    {
+                      name: 'file',
+                      label: 'File',
+                      widget: 'file',
+                      accept: '.pdf',
+                      choose_url: false,
+                      media_folder: `/pdfs/${category.replaceAll('/', '-')}`,
+                      // only this category's folder
+                      media_libraries: { default: { config: { folders: ['field'] } } },
+                    },
+                  ],
+                },
+              ],
+            })),
+          },
           {
             name: 'translation_of',
             label: 'Translation of…',
             widget: 'relation',
             collection: 'resources',
             required: false,
-            value_field: 'title',
+            value_field: 'id',
             search_fields: ['title'],
             display_fields: ['{{title}} ({{language}}, {{year}})'],
             // translations link to english version so they're always in the same direction
@@ -109,36 +166,6 @@ CMS.init({
             value_field: 'name',
             search_fields: ['name'],
             display_fields: ['name'],
-          },
-          {
-            name: 'pdfs',
-            label: 'PDF files',
-            label_singular: 'PDF file',
-            widget: 'list',
-            min: 1,
-            summary: '{{variant}}: {{file}}',
-            fields: [
-              {
-                name: 'variant',
-                label: 'Variant',
-                widget: 'select',
-                default: 'screen',
-                options: [
-                  { label: 'Screen reading', value: 'screen' },
-                  { label: 'Booklet (print)', value: 'booklet' },
-                  { label: 'Other', value: 'other' },
-                ],
-              },
-              {
-                name: 'file',
-                label: 'File',
-                widget: 'file',
-                accept: '.pdf',
-                media_libraries: {
-                  default: { config: { filename_template: '{{category}}-{{filename}}' } }
-                },
-              },
-            ],
           },
         ],
       },
