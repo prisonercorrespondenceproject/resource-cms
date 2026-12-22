@@ -60,14 +60,12 @@ CMS.init({
         file: 'resources.json',
         identifier_field: 'title',
         media_folder: '.thumbnails',
-        summary: '{{title}} ({{language}}, {{year}})',
         sortable_fields: ['title', 'authors', 'language', 'year'],
         table_columns: [
           'title',
-          'authors',
           'language',
+          'authors',
           'year',
-          { field: '{{category.name | categoryLabel}}', label: 'Category' },
           'tags',
         ],
         view_groups: {

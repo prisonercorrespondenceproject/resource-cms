@@ -16,7 +16,10 @@
   ">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PCP Resource List</title>
-  <style>[aria-controls="page-container"] [aria-label="Assets"] { display: none !important; }</style>
+  <style>
+    [aria-controls="page-container"] [aria-label="Assets"] { display: none !important; }
+    #collection-container[aria-label*="Resources"] .table-view .grid-cell.column[data-key="title"] .label { max-width: 40rem; }
+  </style>
 </head>
 <body>
   <script type="module" src="/main.js"></script>
