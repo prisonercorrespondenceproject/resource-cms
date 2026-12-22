@@ -46,6 +46,7 @@ CMS.init({
 
     editor: { preview: false, second_pane: false, assistant: false },
     output: { omit_empty_optional_fields: true },
+    asset_library: { readonly: true },
     media_libraries: { stock_assets: false, image_creation: false },
 
     collections: [
