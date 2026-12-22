@@ -40,6 +40,7 @@ CMS.init({
       repo: 'prisonercorrespondenceproject/resource-library',
       branch: 'main',
       auth_methods: ['token'],
+      prompt_commit_messages: 'suffix',
     },
 
     app_title: 'PCP Resource List',

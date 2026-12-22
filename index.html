@@ -8,6 +8,7 @@
     style-src 'unsafe-inline';
     font-src 'self';
     img-src blob: data: https://*.githubusercontent.com;
+    frame-src blob:;
     connect-src 'self' blob: data: https://api.github.com https://www.githubstatus.com;
     worker-src 'self';
     manifest-src blob:;
@@ -17,9 +18,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PCP Resource List</title>
   <style>
+    /* assets pane isn't helpful for us and just adds confusion */
     [aria-controls="page-container"] [aria-label="Assets"] { display: none !important; }
     /* allow the title column to grow a bit, sveltia currently caps it at 20rem/320px */
     #collection-container[aria-label*="Resources"] .table-view .grid-cell.column[data-key="title"] .label { max-width: clamp(20rem, 40vw, 40rem); }
+    /* hide adding/editing resources inline from the translation_of field */
+    [data-field-type="relation"][data-key-path="translation_of"] .actions { display: none !important; }
+    /* slug tab just shows uuids, unhelpful ui noise */
+    [aria-label="Sidebar Panels"] [aria-label="Slug"] { display: none !important; }
   </style>
 </head>
 <body>
