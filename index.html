@@ -18,7 +18,8 @@
   <title>PCP Resource List</title>
   <style>
     [aria-controls="page-container"] [aria-label="Assets"] { display: none !important; }
-    #collection-container[aria-label*="Resources"] .table-view .grid-cell.column[data-key="title"] .label { max-width: 40rem; }
+    /* allow the title column to grow a bit, sveltia currently caps it at 20rem/320px */
+    #collection-container[aria-label*="Resources"] .table-view .grid-cell.column[data-key="title"] .label { max-width: clamp(20rem, 40vw, 40rem); }
   </style>
 </head>
 <body>
