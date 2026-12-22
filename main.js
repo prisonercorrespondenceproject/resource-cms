@@ -2,9 +2,30 @@
 
 import CMS from '@sveltia/cms';
 
+// the repo where the resources live, not where the cms lives! these are different!
+const REPO = 'prisonercorrespondenceproject/resource-library';
+// REPO above has a github actions workflow to generate a branch with nicely arranged pdfs in
+// folders, at this branch name. make sure they line up!
+const CATEGORIZED_BRANCH = 'categorized-pdfs';
+
 CMS.registerStringTransformation('pdfThumbnail', (file) =>
   typeof file === 'string' ? file.replace(/^\/pdfs\//, '').replace(/\.pdf$/i, '.320.webp') : '',
 );
+
+CMS.registerCustomPage({
+  id: 'download-library',
+  label: 'Download library',
+  icon: 'download',
+  url: `https://github.com/${REPO}/archive/refs/heads/${CATEGORIZED_BRANCH}.zip`,
+  newTab: true,
+});
+CMS.registerCustomPage({
+  id: 'browse-library',
+  label: 'Browse library',
+  icon: 'folder_open',
+  url: `https://github.com/${REPO}/tree/${CATEGORIZED_BRANCH}`,
+  newTab: true,
+});
 
 CMS.init({
   config: {
@@ -12,7 +33,7 @@ CMS.init({
 
     backend: {
       name: 'github',
-      repo: 'prisonercorrespondenceproject/resource-library',
+      repo: REPO,
       branch: 'main',
       auth_methods: ['token'],
       prompt_commit_messages: 'suffix',
