@@ -171,7 +171,7 @@ CMS.init({
         file: 'categories.json',
         identifier_field: 'name',
         fields: [
-          { name: 'id', label: 'ID', widget: 'hidden', default: '{{uuid}}' },
+          { name: 'id', label: 'ID', widget: 'number', auto_increment: true },
           { name: 'name', label: 'Name', widget: 'string' },
         ],
       },
