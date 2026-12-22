@@ -87,38 +87,18 @@ CMS.init({
         thumbnail: '/.thumbnails/{{fields.category.pdfs.0.file | pdfThumbnail}}',
         fields: [
           // stable id for translation_of
-          { name: 'id', label: 'ID', widget: 'uuid' },
+          { name: 'id', label: 'ID', widget: 'hidden', default: '{{uuid}}' },
           { name: 'title', label: 'Title', widget: 'string' },
           { name: 'description', label: 'Description', widget: 'text' },
-          {
-            name: 'language',
-            label: 'Language',
-            widget: 'select',
-            options: [
-              { label: 'English', value: 'en' },
-              { label: 'Français', value: 'fr' },
-              { label: 'Español', value: 'es' },
-            ],
-          },
-          { name: 'authors', label: 'Authors', label_singular: 'Author', widget: 'list' },
-          {
-            name: 'year',
-            label: 'Year',
-            widget: 'number',
-            required: false,
-            // store as a string bc sveltia forces ints to display with a comma, eg. "2,027"
-            value_type: 'int/string',
-            min: 1900,
-            max: 2100,
-          },
-          { name: 'longResource', label: 'Over 15 pages?', widget: 'boolean' },
           {
             name: 'category',
             label: 'Category',
             widget: 'object',
             typeKey: 'name',
             // media_folder can't use a field value like {{category}}, so we need this dance to put
-            // pdfs in category folders. can be simplified later if we arrange pdfs differently
+            // pdfs in category folders. can be simplified later if we arrange pdfs differently.
+            // does result in awkwardness in the cms where you have to set a category to upload a
+            // pdf.
             types: Object.entries(categories).map(([key, label]) => ({
               name: key,
               label,
@@ -157,6 +137,33 @@ CMS.init({
               ],
             })),
           },
+          {
+            name: 'language',
+            label: 'Language',
+            widget: 'select',
+            options: [
+              { label: 'English', value: 'en' },
+              { label: 'Français', value: 'fr' },
+              { label: 'Español', value: 'es' },
+            ],
+          },
+          {
+            name: 'authors',
+            label: 'Authors',
+            label_singular: 'Author',
+            required: false,
+            widget: 'list',
+          },
+          {
+            name: 'year',
+            label: 'Year',
+            widget: 'number',
+            required: false,
+            // store as a string bc sveltia forces ints to display with a comma, eg. "2,027"
+            value_type: 'int/string',
+            min: 1900,
+          },
+          { name: 'longResource', label: 'Over 15 pages?', widget: 'boolean' },
           {
             name: 'translation_of',
             label: 'Translation of…',
@@ -204,7 +211,7 @@ CMS.init({
         identifier_field: 'title',
         fields: [
           // stable id for relations
-          { name: 'id', label: 'ID', widget: 'uuid' },
+          { name: 'id', label: 'ID', widget: 'hidden', default: '{{uuid}}' },
           { name: 'title', label: 'Title', widget: 'string' },
           // the print catalogue lists a series as one entry with this description
           { name: 'description', label: 'Description', widget: 'text' },
