@@ -24,8 +24,10 @@
     #collection-container[aria-label*="Resources"] .table-view .grid-cell.column[data-key="title"] .label { max-width: clamp(20rem, 40vw, 40rem); }
     /* hide adding/editing resources inline from the translation_of field */
     [data-field-type="relation"][data-key-path="translation_of"] .actions { display: none !important; }
-    /* slug tab just shows uuids, unhelpful ui noise */
+    /* slug tab just shows indices for single-file collections, unhelpful ui noise */
     [aria-label="Sidebar Panels"] [aria-label="Slug"] { display: none !important; }
+    /* replacing a pdf shouldn't be permitted, each pdf should only belong to one resource */
+    [data-field-type="file"][data-key-path^="pdfs."] [data-label="Replace"] { display: none !important; }
   </style>
 </head>
 <body>
