@@ -172,7 +172,7 @@ CMS.init({
             required: false,
             value_field: 'id',
             search_fields: ['title'],
-            display_fields: ['{{title}} ({{language}}, {{year}})'],
+            display_fields: ['{{title}}'],
             // translations link to english version so they're always in the same direction
             filters: [
               { field: 'language', values: ['en'] },
