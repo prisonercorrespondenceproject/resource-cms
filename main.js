@@ -41,13 +41,19 @@ CMS.init({
 
     app_title: 'PCP Resource List',
 
-    // required by sveltia but unused, individual collections set it
+    // required by sveltia but unused, fields + asset collections set their own folders
     media_folder: 'other',
 
     editor: { preview: false, second_pane: false, assistant: false },
     output: { omit_empty_optional_fields: true },
     asset_library: { readonly: true },
     media_libraries: { stock_assets: false, image_creation: false },
+
+    // folders listed in the asset library. `thumbnails` has to be here for collections to use it.
+    asset_collections: [
+      { name: 'pdfs', label: 'PDFs', icon: 'picture_as_pdf', media_folder: '/pdfs' },
+      { name: 'thumbnails', label: 'Thumbnails', icon: 'image', media_folder: '/.thumbnails' },
+    ],
 
     collections: [
       {
@@ -57,7 +63,6 @@ CMS.init({
         icon: 'description',
         file: 'resources.json',
         identifier_field: 'title',
-        media_folder: '.thumbnails',
         sortable_fields: ['title', 'authors', 'language', 'year'],
         table_columns: [
           'title',
