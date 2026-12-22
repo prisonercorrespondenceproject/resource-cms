@@ -2,31 +2,6 @@
 
 import CMS from '@sveltia/cms';
 
-// sveltia variable type names can't contain spaces, so we need to do a little
-// dance to show the labels we want.
-/** @type {Record<string, string>} */
-const categories = {
-  'coming-out-identity': 'Coming Out / Identity',
-  'drug-use': 'Drug Use',
-  'emotional-self-care': 'Emotional Self-Care',
-  'history': 'History',
-  'legal': 'Legal',
-  'lgbtq-prisoner-writing': 'LGBTQ Prisoner Writing',
-  'living-with-hiv-hep-c': 'Living with HIV/Hep C',
-  'physical-wellbeing': 'Physical Wellbeing',
-  'prison-abolition': 'Prison Abolition',
-  'resource-lists': 'Resource Lists',
-  'safer-sex': 'Safer Sex',
-  'sex-work': 'Sex Work',
-  'smut': 'Smut',
-  'spirituality': 'Spirituality',
-  'tattooing': 'Tattooing',
-  'trans-health': 'Trans Health',
-  'women-feminism': 'Women / Feminism',
-  'writing-on-hiv-aids': 'Writing on HIV/AIDS',
-};
-
-CMS.registerStringTransformation('categoryLabel', (key) => categories[key] ?? key);
 CMS.registerStringTransformation('pdfThumbnail', (file) =>
   typeof file === 'string' ? file.replace(/^\/pdfs\//, '').replace(/\.pdf$/i, '.320.webp') : '',
 );
@@ -71,21 +46,13 @@ CMS.init({
         ],
         view_groups: {
           groups: [
-            // group headers use values instead of labels... as a workaround we
-            // group by the category folder in the first pdf's path instead of
-            // by the category key.
-            {
-              name: 'category',
-              label: 'Category',
-              field: 'category.pdfs.0.file',
-              pattern: '(?<=^/pdfs/)[^/]+',
-            },
+            { name: 'category', label: 'Category', field: 'category' },
             { name: 'language', label: 'Language', field: 'language' },
             { name: 'year', label: 'Year', field: 'year' },
           ],
           default: 'category',
         },
-        thumbnail: '/.thumbnails/{{fields.category.pdfs.0.file | pdfThumbnail}}',
+        thumbnail: '/.thumbnails/{{fields.pdfs.0.file | pdfThumbnail}}',
         fields: [
           // stable id for translation_of
           { name: 'id', label: 'ID', widget: 'hidden', default: '{{uuid}}' },
@@ -94,49 +61,42 @@ CMS.init({
           {
             name: 'category',
             label: 'Category',
-            widget: 'object',
-            typeKey: 'name',
-            // media_folder can't use a field value like {{category}}, so we need this dance to put
-            // pdfs in category folders. can be simplified later if we arrange pdfs differently.
-            // does result in awkwardness in the cms where you have to set a category to upload a
-            // pdf.
-            types: Object.entries(categories).map(([key, label]) => ({
-              name: key,
-              label,
-              fields: [
-                {
-                  name: 'pdfs',
-                  label: 'PDF files',
-                  label_singular: 'PDF file',
-                  widget: 'list',
-                  min: 1,
-                  summary: '{{variant}}: {{file}}',
-                  fields: [
-                    {
-                      name: 'variant',
-                      label: 'Variant',
-                      widget: 'select',
-                      default: 'screen',
-                      options: [
-                        { label: 'Screen reading', value: 'screen' },
-                        { label: 'Booklet (print)', value: 'booklet' },
-                        { label: 'Other', value: 'other' },
-                      ],
-                    },
-                    {
-                      name: 'file',
-                      label: 'File',
-                      widget: 'file',
-                      accept: '.pdf',
-                      choose_url: false,
-                      media_folder: `/pdfs/${label.replaceAll('/', '-')}`,
-                      // only this category's folder
-                      media_libraries: { default: { config: { folders: ['field'] } } },
-                    },
-                  ],
-                },
-              ],
-            })),
+            widget: 'relation',
+            collection: 'categories',
+            value_field: 'id',
+            search_fields: ['name'],
+            display_fields: ['name'],
+          },
+          {
+            name: 'pdfs',
+            label: 'PDF files',
+            label_singular: 'PDF file',
+            widget: 'list',
+            min: 1,
+            summary: '{{variant}}: {{file}}',
+            fields: [
+              {
+                name: 'variant',
+                label: 'Variant',
+                widget: 'select',
+                default: 'screen',
+                options: [
+                  { label: 'Screen reading', value: 'screen' },
+                  { label: 'Booklet (print)', value: 'booklet' },
+                  { label: 'Other', value: 'other' },
+                ],
+              },
+              {
+                name: 'file',
+                label: 'File',
+                widget: 'file',
+                accept: '.pdf',
+                choose_url: false,
+                media_folder: '/pdfs',
+                // only the pdfs folder
+                media_libraries: { default: { config: { folders: ['field'] } } },
+              },
+            ],
           },
           {
             name: 'language',
@@ -201,6 +161,18 @@ CMS.init({
             search_fields: ['name'],
             display_fields: ['name'],
           },
+        ],
+      },
+      {
+        name: 'categories',
+        label: 'Categories',
+        label_singular: 'Category',
+        icon: 'category',
+        file: 'categories.json',
+        identifier_field: 'name',
+        fields: [
+          { name: 'id', label: 'ID', widget: 'hidden', default: '{{uuid}}' },
+          { name: 'name', label: 'Name', widget: 'string' },
         ],
       },
       {
