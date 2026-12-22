@@ -86,10 +86,7 @@ CMS.init({
           ],
           default: 'category',
         },
-        thumbnail: [
-          '/.thumbnails/{{fields.category.pdfs.0.file | pdfThumbnail}}',
-          'category.pdfs.*.file',
-        ],
+        thumbnail: '/.thumbnails/{{fields.category.pdfs.0.file | pdfThumbnail}}',
         fields: [
           // stable id for translation_of
           { name: 'id', label: 'ID', widget: 'uuid' },
