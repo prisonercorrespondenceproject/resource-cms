@@ -26,6 +26,9 @@
     [aria-label="Sidebar Panels"] [aria-label="Slug"] { display: none !important; }
     /* replacing a pdf shouldn't be permitted, each pdf should only belong to one resource */
     [data-field-type="file"][data-key-path^="pdfs."] [data-label="Replace"] { display: none !important; }
+    /* HACK: sveltia has a placeholder for this but leaves the dropdown blank. remove once new entries show it */
+    [data-field-type="relation"][data-key-path="category"] [role="combobox"] .truncated-text:empty::before { content: "Select a category…"; font-style: italic; }
+
     /* HACK: goes with the file picker hack in main.js, remove them together. hides the Paste button and rewords the Browse button */
     [data-field-type="file"][data-key-path^="pdfs."] .empty [data-label="Paste"] { display: none !important; }
     [data-field-type="file"][data-key-path^="pdfs."] .empty [data-label="Browse"] .label { font-size: 0; }
