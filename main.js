@@ -198,7 +198,14 @@ CMS.init({
         file: 'categories.json',
         identifier_field: 'name',
         fields: [
-          { name: 'id', label: 'ID', widget: 'number', auto_increment: true },
+          {
+            name: 'id',
+            label: 'ID',
+            widget: 'number',
+            auto_increment: true,
+            // relation fields always save strings, so the ids they refer to have to be strings too
+            value_type: 'int/string',
+          },
           { name: 'name', label: 'Name', widget: 'string' },
         ],
       },
