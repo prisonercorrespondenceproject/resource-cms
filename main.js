@@ -129,6 +129,7 @@ CMS.init({
             name: 'language',
             label: 'Language',
             widget: 'select',
+            default: 'en',
             options: [
               { label: 'English', value: 'en' },
               { label: 'Français', value: 'fr' },
