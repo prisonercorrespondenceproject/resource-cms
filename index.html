@@ -20,12 +20,16 @@
   <style>
     /* allow the title column to grow a bit, sveltia currently caps it at 20rem/320px */
     #collection-container[aria-label*="Resources"] .table-view .grid-cell.column[data-key="title"] .label { max-width: clamp(20rem, 40vw, 40rem); }
-    /* hide adding/editing resources inline from the translation_of field */
-    [data-field-type="relation"][data-key-path="translation_of"] .actions { display: none !important; }
-    /* slug tab just shows indices for single-file collections, unhelpful ui noise */
+
+    /* slug tab seems to just show indices for single-file collections, unhelpful ui noise */
     [aria-label="Sidebar Panels"] [aria-label="Slug"] { display: none !important; }
+
     /* replacing a pdf shouldn't be permitted, each pdf should only belong to one resource */
     [data-field-type="file"][data-key-path^="pdfs."] [data-label="Replace"] { display: none !important; }
+
+    /* hide adding/editing resources and categories inline from the fields that refer to them */
+    [data-field-type="relation"]:is([data-key-path="translation_of"], [data-key-path="category"]) .actions { display: none !important; }
+
     /* HACK: sveltia has a placeholder for this but leaves the dropdown blank. remove once new entries show it */
     [data-field-type="relation"][data-key-path="category"] [role="combobox"] .truncated-text:empty::before { content: "Select a category…"; font-style: italic; }
 
