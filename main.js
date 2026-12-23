@@ -153,7 +153,12 @@ CMS.init({
             value_type: 'int/string',
             min: 1900,
           },
-          { name: 'longResource', label: 'Over 15 pages?', widget: 'boolean' },
+          {
+            name: 'longResource',
+            label: 'Over 15 pages?',
+            widget: 'boolean',
+            required: false,
+          },
           {
             name: 'translation_of',
             label: 'Translation of…',
