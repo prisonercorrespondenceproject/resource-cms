@@ -238,3 +238,23 @@ CMS.init({
     ],
   },
 });
+
+// HACK: clicking the pdf upload area opens the asset library, but people expect to pick a file from
+// their computer. sveltia has no option for this, so intercept the click and open the hidden file
+// input it keeps right after the drop target. this relies on sveltia's internal markup, so check it
+// after updating sveltia. remove this, and the matching css hack in index.html, once sveltia can open
+// the file picker directly.
+document.addEventListener(
+  'click',
+  (event) => {
+    if (!(event.target instanceof Element)) return;
+    const uploadArea = event.target.closest(
+      '[data-field-type="file"][data-key-path^="pdfs."] .drop-target .empty',
+    );
+    const fileInput = uploadArea?.closest('.drop-target')?.nextElementSibling;
+    if (!(fileInput instanceof HTMLInputElement)) return;
+    event.stopPropagation();
+    fileInput.click();
+  },
+  { capture: true },
+);

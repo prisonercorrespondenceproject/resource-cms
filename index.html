@@ -26,6 +26,10 @@
     [aria-label="Sidebar Panels"] [aria-label="Slug"] { display: none !important; }
     /* replacing a pdf shouldn't be permitted, each pdf should only belong to one resource */
     [data-field-type="file"][data-key-path^="pdfs."] [data-label="Replace"] { display: none !important; }
+    /* HACK: goes with the file picker hack in main.js, remove them together. hides the Paste button and rewords the Browse button */
+    [data-field-type="file"][data-key-path^="pdfs."] .empty [data-label="Paste"] { display: none !important; }
+    [data-field-type="file"][data-key-path^="pdfs."] .empty [data-label="Browse"] .label { font-size: 0; }
+    [data-field-type="file"][data-key-path^="pdfs."] .empty [data-label="Browse"] .label::after { content: "choose one on your computer"; font-size: var(--sui-font-size-sm); }
   </style>
 </head>
 <body>
