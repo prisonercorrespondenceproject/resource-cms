@@ -1,5 +1,6 @@
 // @ts-check
 
+import './force-english.js'; // has to come before sveltia
 import CMS from '@sveltia/cms';
 
 // the repo where the resources live, not where the cms lives! these are different!
